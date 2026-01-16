@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.bookmanagement.mapper.BookMapper">
+
+    <!-- 结果映射 -->
+    <resultMap id="BaseResultMap" type="com.example.bookmanagement.entity.Book">
+        <id column="id" property="id" jdbcType="BIGINT"/>
+        <result column="book_number" property="bookNumber" jdbcType="VARCHAR"/>
+        <result column="book_name" property="bookName" jdbcType="VARCHAR"/>
+        <result column="author" property="author" jdbcType="VARCHAR"/>
+        <result column="price" property="price" jdbcType="DECIMAL"/>
+        <result column="publisher" property="publisher" jdbcType="VARCHAR"/>
+        <result column="summary" property="summary" jdbcType="VARCHAR"/>
+        <result column="category" property="category" jdbcType="VARCHAR"/>
+        <result column="create_time" property="createTime" jdbcType="TIMESTAMP"/>
+        <result column="update_time" property="updateTime" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <!-- 基础列 -->
+    <sql id="Base_Column_List">
+        id, book_number, book_name, author, price, publisher, summary, category, create_time, update_time
+    </sql>
+
+    <!-- 根据条件查询图书列表 -->
+    <select id="selectByCondition" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM book
+        <where>
+            <if test="bookNumber != null and bookNumber != ''">
+                AND book_number LIKE CONCAT('%', #{bookNumber}, '%')
+            </if>
+            <if test="bookName != null and bookName != ''">
+                AND book_name LIKE CONCAT('%', #{bookName}, '%')
+            </if>
+            <if test="author != null and author != ''">
+                AND author LIKE CONCAT('%', #{author}, '%')
+            </if>
+            <if test="category != null and category != ''">
+                AND category = #{category}
+            </if>
+        </where>
+        ORDER BY create_time DESC
+    </select>
+
+    <!-- 根据ID查询图书 -->
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM book
+        WHERE id = #{id}
+    </select>
+
+    <!-- 根据书号查询图书 -->
+    <select id="selectByBookNumber" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM book
+        WHERE book_number = #{bookNumber}
+    </select>
+
+    <!-- 新增图书 -->
+    <insert id="insert" parameterType="com.example.bookmanagement.entity.Book" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO book (book_number, book_name, author, price, publisher, summary, category)
+        VALUES (#{bookNumber}, #{bookName}, #{author}, #{price}, #{publisher}, #{summary}, #{category})
+    </insert>
+
+    <!-- 更新图书信息 -->
+    <update id="update" parameterType="com.example.bookmanagement.entity.Book">
+        UPDATE book
+        <set>
+            <if test="bookNumber != null and bookNumber != ''">
+                book_number = #{bookNumber},
+            </if>
+            <if test="bookName != null and bookName != ''">
+                book_name = #{bookName},
+            </if>
+            <if test="author != null and author != ''">
+                author = #{author},
+            </if>
+            <if test="price != null">
+                price = #{price},
+            </if>
+            <if test="publisher != null and publisher != ''">
+                publisher = #{publisher},
+            </if>
+            <if test="summary != null">
+                summary = #{summary},
+            </if>
+            <if test="category != null and category != ''">
+                category = #{category},
+            </if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <!-- 根据ID删除图书 -->
+    <delete id="deleteById">
+        DELETE FROM book WHERE id = #{id}
+    </delete>
+
+</mapper>
+

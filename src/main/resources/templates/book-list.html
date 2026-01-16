@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>图书列表 - 图书管理系统</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="container">
+        <div class="page-title">
+            <h1>图书管理系统</h1>
+            <a th:href="@{/book/add}" class="btn btn-primary">新增图书</a>
+        </div>
+
+        <!-- 消息提示 -->
+        <div th:if="${message}" class="alert alert-success" th:text="${message}"></div>
+        <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+        <!-- 搜索表单 -->
+        <form th:action="@{/book/list}" method="get" class="search-form">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="bookNumber">书号：</label>
+                    <input type="text" id="bookNumber" name="bookNumber" th:value="${bookNumber}" placeholder="请输入书号">
+                </div>
+                <div class="form-group">
+                    <label for="bookName">书名：</label>
+                    <input type="text" id="bookName" name="bookName" th:value="${bookName}" placeholder="请输入书名">
+                </div>
+                <div class="form-group">
+                    <label for="author">作者：</label>
+                    <input type="text" id="author" name="author" th:value="${author}" placeholder="请输入作者">
+                </div>
+                <div class="form-group">
+                    <label for="category">类别：</label>
+                    <input type="text" id="category" name="category" th:value="${category}" placeholder="请输入类别">
+                </div>
+            </div>
+            <div style="text-align: center;">
+                <button type="submit" class="btn btn-primary">查询</button>
+                <a th:href="@{/book/list}" class="btn btn-secondary">重置</a>
+            </div>
+        </form>
+
+        <!-- 图书列表表格 -->
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>序号</th>
+                        <th>书号</th>
+                        <th>书名</th>
+                        <th>作者</th>
+                        <th>价格</th>
+                        <th>出版社</th>
+                        <th>类别</th>
+                        <th>摘要</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:if="${#lists.isEmpty(bookList)}">
+                        <td colspan="9" class="empty-message">暂无数据</td>
+                    </tr>
+                    <tr th:each="book, iterStat : ${bookList}">
+                        <td th:text="${iterStat.count}"></td>
+                        <td th:text="${book.bookNumber}"></td>
+                        <td th:text="${book.bookName}"></td>
+                        <td th:text="${book.author}"></td>
+                        <td class="price" th:text="'¥' + ${#numbers.formatDecimal(book.price, 1, 2)}"></td>
+                        <td th:text="${book.publisher}"></td>
+                        <td th:text="${book.category}"></td>
+                        <td class="text-truncate" th:text="${book.summary}" th:title="${book.summary}"></td>
+                        <td>
+                            <div class="action-buttons">
+                                <a th:href="@{/book/edit/{id}(id=${book.id})}" class="btn btn-warning">编辑</a>
+                                <form th:action="@{/book/delete/{id}(id=${book.id})}" method="post" style="display: inline;">
+                                    <button type="submit" class="btn btn-danger" 
+                                            onclick="return confirm('确定要删除这本图书吗？')">删除</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
+

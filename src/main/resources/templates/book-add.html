@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新增图书 - 图书管理系统</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="container">
+        <div class="page-title">
+            <h1>新增图书</h1>
+            <a th:href="@{/book/list}" class="btn btn-secondary">返回列表</a>
+        </div>
+
+        <!-- 消息提示 -->
+        <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+        <!-- 新增表单 -->
+        <form th:action="@{/book/add}" th:object="${book}" method="post">
+            <div class="form-row">
+                <div class="form-group" th:classappend="${#fields.hasErrors('bookNumber')} ? 'has-error' : ''">
+                    <label for="bookNumber">书号 <span style="color: red;">*</span>：</label>
+                    <input type="text" id="bookNumber" th:field="*{bookNumber}" 
+                           placeholder="请输入书号" required maxlength="50">
+                    <span class="error-message" th:if="${#fields.hasErrors('bookNumber')}" 
+                          th:errors="*{bookNumber}"></span>
+                </div>
+
+                <div class="form-group" th:classappend="${#fields.hasErrors('bookName')} ? 'has-error' : ''">
+                    <label for="bookName">书名 <span style="color: red;">*</span>：</label>
+                    <input type="text" id="bookName" th:field="*{bookName}" 
+                           placeholder="请输入书名" required maxlength="200">
+                    <span class="error-message" th:if="${#fields.hasErrors('bookName')}" 
+                          th:errors="*{bookName}"></span>
+                </div>
+
+                <div class="form-group" th:classappend="${#fields.hasErrors('author')} ? 'has-error' : ''">
+                    <label for="author">作者 <span style="color: red;">*</span>：</label>
+                    <input type="text" id="author" th:field="*{author}" 
+                           placeholder="请输入作者" required maxlength="100">
+                    <span class="error-message" th:if="${#fields.hasErrors('author')}" 
+                          th:errors="*{author}"></span>
+                </div>
+
+                <div class="form-group" th:classappend="${#fields.hasErrors('price')} ? 'has-error' : ''">
+                    <label for="price">价格 <span style="color: red;">*</span>：</label>
+                    <input type="number" id="price" th:field="*{price}" 
+                           placeholder="请输入价格" required step="0.01" min="0">
+                    <span class="error-message" th:if="${#fields.hasErrors('price')}" 
+                          th:errors="*{price}"></span>
+                </div>
+
+                <div class="form-group" th:classappend="${#fields.hasErrors('publisher')} ? 'has-error' : ''">
+                    <label for="publisher">出版社 <span style="color: red;">*</span>：</label>
+                    <input type="text" id="publisher" th:field="*{publisher}" 
+                           placeholder="请输入出版社" required maxlength="100">
+                    <span class="error-message" th:if="${#fields.hasErrors('publisher')}" 
+                          th:errors="*{publisher}"></span>
+                </div>
+
+                <div class="form-group" th:classappend="${#fields.hasErrors('category')} ? 'has-error' : ''">
+                    <label for="category">类别 <span style="color: red;">*</span>：</label>
+                    <input type="text" id="category" th:field="*{category}" 
+                           placeholder="请输入类别" required maxlength="50">
+                    <span class="error-message" th:if="${#fields.hasErrors('category')}" 
+                          th:errors="*{category}"></span>
+                </div>
+            </div>
+
+            <div class="form-group" th:classappend="${#fields.hasErrors('summary')} ? 'has-error' : ''">
+                <label for="summary">摘要：</label>
+                <textarea id="summary" th:field="*{summary}" 
+                          placeholder="请输入摘要（可选）" maxlength="1000" rows="5"></textarea>
+                <span class="error-message" th:if="${#fields.hasErrors('summary')}" 
+                      th:errors="*{summary}"></span>
+            </div>
+
+            <div style="text-align: center; margin-top: 30px;">
+                <button type="submit" class="btn btn-success">提交</button>
+                <a th:href="@{/book/list}" class="btn btn-secondary">取消</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
+
